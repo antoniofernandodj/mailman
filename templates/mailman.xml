@@ -1,0 +1,62 @@
+<Container class="app">
+    <Column class="stack">
+        <Text class="title" content="Mailman" />
+
+        <Form on_submit="enviar" class="full-width">
+            <Row class="card toolbar">
+                <Select
+                    class="select-method input-field"
+                    options="metodos"
+                    value="metodo"
+                    onChange="set_metodo"
+                    placeholder="método"
+                />
+                <TextInput
+                    class="full-width input-field"
+                    value="url"
+                    onChange="set_url"
+                    placeholder="https://api.exemplo.com/recurso"
+                />
+                <Button class="btn-send" text="Enviar" on_click="enviar" />
+            </Row>
+        </Form>
+
+        <Column class="card full-width">
+            <Text class="section-label" content="Cabeçalhos" />
+            <TextArea
+                class="full-width headers-area input-field"
+                value="headers_texto"
+                onChange="set_headers"
+                placeholder="Chave: Valor (um por linha)"
+            />
+        </Column>
+
+        <Column class="card full-width">
+            <Text
+                class="section-label"
+                content="Corpo"
+            />
+            <TextArea
+                class="full-width body-area input-field"
+                value="body_texto"
+                onChange="set_body"
+                placeholder="{ }"
+            />
+        </Column>
+
+        <Row class="status-row">
+            <Text class="status-label" content="Status" />
+            <Text class="status-value" content="{status}" />
+        </Row>
+
+        <Column class="card full-width fill-height">
+            <Text class="section-label" content="Resposta" />
+            <Scrollable class="scroll-area">
+                <Text class="response-text" content="{resposta}" />
+            </Scrollable>
+        </Column>
+    </Column>
+</Container>
+
+<link rel="stylesheet" href="templates/style.gss" />
+<script src="script.lua"></script>

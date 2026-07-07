@@ -1,0 +1,12 @@
+{
+    "languageMode": "strict",
+    "globals": [
+        "ctx",
+        "init",
+        "set_metodo",
+        "set_url",
+        "set_headers",
+        "set_body",
+        "enviar"
+    ]
+}

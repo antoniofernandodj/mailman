@@ -1,0 +1,96 @@
+.app {
+    width: fill;
+    height: fill;
+    padding: 24;
+    background: #2E3440;
+}
+
+.stack {
+    width: fill;
+    height: fill;
+    spacing: 18;
+}
+
+.full-width {
+    width: fill;
+}
+
+.fill-height {
+    height: fill;
+}
+
+.title {
+    size: 26;
+    bold: true;
+    color: #ECEFF4;
+}
+
+.card {
+    background: #3B4252;
+    border-radius: 10;
+    border-width: 1;
+    border-color: #434C5E;
+    padding: 14;
+    spacing: 10;
+}
+
+.toolbar {
+    width: fill;
+    align-y: center;
+}
+
+.select-method {
+    width: 130;
+}
+
+.input-field {
+    padding: 10 14;
+}
+
+.btn-send {
+    color: #5E81AC;
+    padding: 10 20;
+    border-radius: 6;
+}
+
+.section-label {
+    size: 13;
+    bold: true;
+    color: #88C0D0;
+}
+
+.headers-area {
+    height: 64;
+}
+
+.body-area {
+    height: 110;
+}
+
+.status-row {
+    width: fill;
+    spacing: 8;
+    align-y: center;
+}
+
+.status-label {
+    size: 13;
+    color: #D8DEE9;
+}
+
+.status-value {
+    size: 14;
+    bold: true;
+    color: #EBCB8B;
+}
+
+.scroll-area {
+    width: fill;
+    height: fill;
+}
+
+.response-text {
+    size: 13;
+    color: #A3BE8C;
+    font: mono;
+}
