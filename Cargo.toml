@@ -2,6 +2,7 @@
 name = "mailman"
 version = "0.1.0"
 edition = "2024"
+description = "Cliente HTTP simples para testar APIs, construído com iced."
 
 [dependencies]
 glacier-ui = "0.25.0"
@@ -9,3 +10,20 @@ iced = { version = "0.14.0", features = ["image", "svg", "tokio"] }
 
 [build-dependencies]
 winresource = "0.1"
+
+[package.metadata.deb]
+maintainer = "Antonio Fernando <antoniofernando2723@gmail.com>"
+copyright = "2026, Antonio Fernando"
+extended-description = "Cliente HTTP simples para testar APIs, construído com iced."
+depends = "$auto"
+section = "net"
+priority = "optional"
+assets = [
+    ["target/release/mailman", "usr/lib/mailman/mailman-bin", "755"],
+    ["templates/mailman.xml", "usr/lib/mailman/templates/mailman.xml", "644"],
+    ["templates/style.gss", "usr/lib/mailman/templates/style.gss", "644"],
+    ["templates/script.lua", "usr/lib/mailman/templates/script.lua", "644"],
+    ["assets/mailman-launcher", "usr/bin/mailman", "755"],
+    ["assets/mailman.desktop", "usr/share/applications/mailman.desktop", "644"],
+    ["assets/icon.png", "usr/share/icons/hicolor/256x256/apps/mailman.png", "644"],
+]

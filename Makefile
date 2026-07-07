@@ -3,7 +3,7 @@ WIN_DIST_DIR := dist/mailman-windows
 WIN_BIN := target/$(WIN_TARGET)/release/mailman.exe
 WIN_DIST_ZIP := dist/mailman-windows.zip
 
-.PHONY: package-windows install-ubuntu
+.PHONY: package-windows package-deb install-ubuntu
 
 package-windows: ## Pacote .zip do mailman p/ Windows (apaga dist e regera)
 	@command -v cargo-xwin >/dev/null 2>&1 || \
@@ -35,10 +35,10 @@ package-windows: ## Pacote .zip do mailman p/ Windows (apaga dist e regera)
 	@echo "Pacote Windows gerado:"
 	@ls -lh $(WIN_DIST_ZIP)
 
-install-ubuntu:
-	cargo build --release
-	sudo mkdir -p /opt/mailman
-	sudo cp target/release/mailman /opt/mailman/mailman-bin
-	sudo cp -r templates /opt/mailman/
-	printf '#!/bin/sh\ncd /opt/mailman && exec ./mailman-bin\n' | sudo tee /usr/local/bin/mailman >/dev/null
-	sudo chmod +x /usr/local/bin/mailman
+package-deb: ## Gera pacote .deb do mailman (bin + templates + .desktop + ícone)
+	@command -v cargo-deb >/dev/null 2>&1 || \
+		(echo "Instalando cargo-deb..." && cargo install cargo-deb)
+	cargo deb
+
+install-ubuntu: package-deb ## Gera e instala o .deb (aparece no menu de aplicativos)
+	sudo dpkg -i target/debian/mailman_*.deb

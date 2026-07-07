@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Mailman
+Comment=Cliente HTTP simples para testar APIs
+Exec=mailman
+Icon=mailman
+Terminal=false
+Categories=Development;Utility;Network;
+StartupWMClass=Mailman

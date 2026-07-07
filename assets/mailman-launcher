@@ -1,0 +1,4 @@
+#!/bin/sh
+# templates/ é lida em runtime por caminho relativo ao CWD (main.rs), então
+# o binário precisa ser executado com /usr/lib/mailman como diretório atual.
+cd /usr/lib/mailman && exec ./mailman-bin "$@"
